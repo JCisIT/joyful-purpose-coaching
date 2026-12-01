@@ -8,11 +8,15 @@ const SOUL = 'https://launchyoursoulscalling.com/';
 const SITE = 'https://www.joyfulpurposecoaching.com/';
 const GA = 'G-P3GD95EBVY'; // her existing Google Analytics property
 const PLAY = 'https://www.eventbrite.com/e/the-creative-playground-tickets-1986926631040';
+// Brevo subscription form link (Brevo → Contacts → Forms → your form → Share → form link).
+// Until this is filled in, the newsletter pop-up and its footer link stay hidden.
+const BREVO_FORM = '';
 
 const nav = [
   ['about.html', 'About', 'about'],
-  ['human-design.html', 'Human Design', 'human-design'],
   ['music.html', 'Music', 'music'],
+  [SOUL, "Soul's Calling", 'soul'],
+  ['human-design.html', 'Human Design', 'human-design'],
   ['shop.html', 'Shop', 'shop'],
 ];
 
@@ -49,7 +53,9 @@ ${noindex ? `<meta name="robots" content="noindex">
 
 <header id="hdr"><div class="hin">
 <a class="logo" href="./">Joyful Purpose Coaching<small>ASTRA FOX</small></a>
-<nav class="links">${nav.map(([h, t, s]) => `<a href="${h}"${s === slug ? ' class="on"' : ''}>${t}</a>`).join('')}<a class="soul" href="${SOUL}" target="_blank" rel="noopener">Soul's Calling</a></nav>
+<nav class="links">${nav.map(([h, t, s]) => s === 'soul'
+  ? `<a class="soul" href="${h}" target="_blank" rel="noopener">${t}</a>`
+  : `<a href="${h}"${s === slug ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
 <div class="acts">
 <a class="login" href="${APP}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Client Login</a>
 <a class="btn g" href="${CALL}" data-calendly>Book a Call</a>
@@ -58,7 +64,7 @@ ${noindex ? `<meta name="robots" content="noindex">
 </div></header>
 <div class="drawer" id="drawer">
 <button class="x" id="drawerx" aria-label="Close menu">×</button>
-<a href="./">Home</a><a href="about.html">About Astra</a><a href="human-design.html">Human Design</a><a href="music.html">Music</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a><a href="${SOUL}" target="_blank" rel="noopener">Launch Your Soul's Calling</a><a href="${APP}">Client Login</a>
+<a href="./">Home</a><a href="about.html">About Astra</a><a href="music.html">Music</a><a href="${SOUL}" target="_blank" rel="noopener">Launch Your Soul's Calling</a><a href="human-design.html">Human Design</a><a href="shop.html">Shop</a><a href="./#musical-mantra">Custom Musical Mantra</a><a href="contact.html">Contact</a><a href="${APP}">Client Login</a>
 <a class="btn g" href="${CALL}" data-calendly>Book your free discovery call</a>
 </div>
 
@@ -69,12 +75,30 @@ ${body}
 <footer>
 <div class="fgrid">
 <div><a class="logo" href="./">Joyful Purpose Coaching<small>ASTRA FOX</small></a><p style="margin-top:16px;max-width:300px">Soul, science and alchemy for spiritual creatives ready to stop hiding their medicine.</p></div>
-<div><h4>WORK WITH ME</h4><a href="./#coaching">1:1 Coaching</a><a href="${SOUL}" target="_blank" rel="noopener">Launch Your Soul's Calling</a><a href="human-design.html">Human Design</a><a href="music.html#mantras">Musical Mantras</a><a href="${PLAY}" target="_blank" rel="noopener">The Creative Playground</a></div>
+<div><h4>WORK WITH ME</h4><a href="./#coaching">1:1 Coaching</a><a href="${SOUL}" target="_blank" rel="noopener">Launch Your Soul's Calling</a><a href="human-design.html">Human Design</a><a href="./#musical-mantra">Custom Musical Mantra</a><a href="${PLAY}" target="_blank" rel="noopener">The Creative Playground</a></div>
 <div><h4>EXPLORE</h4><a href="about.html">About Astra</a><a href="music.html">Music</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a><a href="${APP}">Client Login</a></div>
-<div><h4>FOLLOW</h4><a href="https://www.instagram.com/joyfulpurposecoaching/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/joyfulpurposecoaching/" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@joyfulpurposecoaching" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/astra-fox/" target="_blank" rel="noopener">LinkedIn</a><a href="https://open.spotify.com/album/2Wbk2QYPPFxXeC6O2T7lmg" target="_blank" rel="noopener">Spotify</a></div>
+<div><h4>FOLLOW</h4><a href="https://www.instagram.com/joyfulpurposecoaching/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/joyfulpurposecoaching/" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@joyfulpurposecoaching" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/astra-fox/" target="_blank" rel="noopener">LinkedIn</a><a href="https://open.spotify.com/album/2Wbk2QYPPFxXeC6O2T7lmg" target="_blank" rel="noopener">Spotify</a>${BREVO_FORM ? '<button class="nlopen" type="button" data-newsletter>Monthly newsletter</button>' : ''}</div>
 </div>
 <div class="legal">© ${new Date().getFullYear()} Joyful Purpose Coaching · Astra Fox, PCC</div>
 </footer>
+${BREVO_FORM ? `<div class="nl" id="nl" aria-hidden="true">
+<div class="nlbox" role="dialog" aria-modal="true" aria-labelledby="nl-title">
+<button class="x" type="button" id="nlx" aria-label="Close">×</button>
+<div class="moon" aria-hidden="true"></div>
+<h2 id="nl-title">Join my <em>Joyful Circle</em></h2>
+<div class="eyebrow">Astra Fox's monthly newsletter</div>
+<p class="blurb">Once a month: soulful inspiration, Musical Mantras, Creative Playground dates and first word on new offerings.</p>
+<form id="nl-form" action="${BREVO_FORM}" method="post">
+<label class="hp" aria-hidden="true">Leave this empty<input name="email_address_check" tabindex="-1" autocomplete="off"></label>
+<input type="hidden" name="locale" value="en">
+<input name="FIRSTNAME" required maxlength="100" autocomplete="given-name" placeholder="First name" aria-label="First name">
+<input name="EMAIL" type="email" required maxlength="200" autocomplete="email" placeholder="Email address" aria-label="Email address">
+<button class="btn g" type="submit">Sign me up</button>
+<p class="msg" role="status"></p>
+</form>
+<p class="fine">No spam. Unsubscribe anytime.</p>
+</div>
+</div>` : ''}
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script src="js/site.js"></script>
 </body>

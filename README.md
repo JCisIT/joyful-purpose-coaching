@@ -26,6 +26,7 @@ Every push to `main` builds and publishes to GitHub Pages through `.github/workf
 - **Booking**: Calendly pop-ups (`calendly.com/astrafox/...`).
 - **Client Login**: the Cosmic Weather app (`cosmic-weather` repo).
 - **Contact form**: saves to the `contact_messages` table in the `cosmic-weather` Supabase project. Visitors can send; only admins can read.
+- **Newsletter pop-up**: sends sign-ups to Astra's Brevo list through a Brevo subscription form. Paste the form's link into `BREVO_FORM` in `build.mjs`; until then the pop-up stays hidden. Shows once per visitor, then rests 30 days; the footer link opens it any time.
 - **Shop**: product buttons open the Squarespace store at its built-in address (`cobalt-spinach-m52l.squarespace.com`), which keeps working after the domain moves. Replace these links before cancelling Squarespace.
 
 ## Still to do
@@ -33,5 +34,6 @@ Every push to `main` builds and publishes to GitHub Pages through `.github/workf
 1. Email Astra when a contact message arrives (they are only stored for now).
 2. Move the shop off Squarespace (Stripe payment links).
 3. Cancel the Squarespace website plan once the shop has moved (keep the domain registration).
+4. Add the Brevo form link (`BREVO_FORM` in `build.mjs`) to switch on the newsletter pop-up.
 
 `mockups/` holds the early design options and is not part of the live site.

@@ -61,6 +61,69 @@
     const timer = setInterval(() => go((cur + 1) % slides.length), 6500);
   });
 
+  // Monthly newsletter pop-up (only on the page once a Brevo form link is set in build.mjs). Opens once after a visitor has had time to look around,
+  // then stays away for 30 days (or for good once they sign up). Footer button opens it any time.
+  const nl = document.getElementById('nl');
+  if (nl) {
+    const KEY = 'jpc-newsletter';
+    const store = {
+      get: () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } },
+      set: (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ } },
+    };
+    let lastFocus = null;
+    const setNl = (open) => {
+      if (open) lastFocus = document.activeElement;
+      nl.classList.toggle('open', open);
+      nl.setAttribute('aria-hidden', String(!open));
+      if (open) setTimeout(() => nl.querySelector('input[name=first_name]').focus(), 50);
+      else if (lastFocus) lastFocus.focus();
+    };
+    const dismiss = () => {
+      if (!(store.get() || {}).joined) store.set({ dismissed: Date.now() });
+      setNl(false);
+    };
+    document.getElementById('nlx').onclick = dismiss;
+    nl.addEventListener('click', (e) => e.target === nl && dismiss());
+    addEventListener('keydown', (e) => e.key === 'Escape' && nl.classList.contains('open') && dismiss());
+    document.querySelectorAll('[data-newsletter]').forEach((b) => b.addEventListener('click', () => setNl(true)));
+
+    const seen = store.get();
+    const quiet = seen && (seen.joined || Date.now() - seen.dismissed < 30 * 864e5);
+    if (!quiet && !/contact/.test(location.pathname)) {
+      let shown = false;
+      const show = () => {
+        if (shown || document.querySelector('.calendly-overlay') || drawer.classList.contains('open')) return;
+        shown = true; removeEventListener('scroll', onDeep); setNl(true);
+      };
+      const onDeep = () => scrollY > document.body.scrollHeight * 0.45 && show();
+      addEventListener('scroll', onDeep, { passive: true });
+      setTimeout(show, 25000);
+    }
+
+    // Sends straight to Brevo. Brevo doesn't let other sites read its reply,
+    // so a sent form counts as success; Brevo handles the confirmation email.
+    const f = document.getElementById('nl-form');
+    const m = f.querySelector('.msg');
+    const btn = f.querySelector('button[type=submit]');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      if (d.get('email_address_check')) return; // hidden field only bots fill in
+      btn.disabled = true; btn.textContent = 'Joining…'; m.textContent = '';
+      try {
+        await fetch(f.action, { method: 'POST', mode: 'no-cors', body: d });
+        store.set({ joined: Date.now() });
+        f.reset();
+        m.textContent = 'Welcome to the Joyful Circle! Check your inbox.';
+        btn.textContent = 'You’re in ✦';
+        setTimeout(() => setNl(false), 3500);
+      } catch {
+        m.textContent = "That didn't go through. Please check your connection and try again.";
+        btn.disabled = false; btn.textContent = 'Sign me up';
+      }
+    });
+  }
+
   // Contact form.
   const form = document.getElementById('contact-form');
   if (form) {
