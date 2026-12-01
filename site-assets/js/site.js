@@ -22,7 +22,7 @@
   // Calendly opens in a pop-up on the page. If its script is blocked, the link still works.
   document.querySelectorAll('a[data-calendly]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      if (!window.Calendly) return;
+      if (!window.Calendly || !/calendly\.com/.test(a.hostname)) return;
       e.preventDefault();
       setDrawer(false);
       window.Calendly.initPopupWidget({ url: a.href });
@@ -75,7 +75,7 @@
       if (open) lastFocus = document.activeElement;
       nl.classList.toggle('open', open);
       nl.setAttribute('aria-hidden', String(!open));
-      if (open) setTimeout(() => nl.querySelector('input[name=first_name]').focus(), 50);
+      if (open) setTimeout(() => nl.querySelector('input[name=FIRSTNAME]').focus(), 50);
       else if (lastFocus) lastFocus.focus();
     };
     const dismiss = () => {
