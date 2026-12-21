@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Human Design Reader</title>
+<style>html, body { margin: 0; background: transparent; }</style>
+</head>
+<body>
+<hd-reader></hd-reader>
+<script src="hd-reader.js"></script>
+<script>
+  // Booking link can be set from the iframe URL: embed.html?book=https://...
+  var b = new URLSearchParams(location.search).get('book')
+  if (b && /^https?:\/\//.test(b)) document.querySelector('hd-reader').setAttribute('booking-url', b)
+  // Tell the parent page how tall the widget is (a number only; no chart data), so it can resize the iframe.
+  // Measure the widget itself: documentElement.scrollHeight never drops below the iframe's own height,
+  // so the frame could grow but never shrink back (e.g. after "Read another chart").
+  var el = document.querySelector('hd-reader')
+  new ResizeObserver(function () {
+    parent.postMessage({ hdReaderHeight: Math.ceil(el.getBoundingClientRect().height) }, '*')
+  }).observe(el)
+</script>
+</body>
+</html>
