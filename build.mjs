@@ -13,6 +13,8 @@ const PLAY = 'https://www.eventbrite.com/e/the-creative-playground-tickets-19869
 const BREVO_FORM = '';
 // Direct booking for a Custom Musical Mantra session.
 const MANTRA = 'https://calendly.com/astrafox/musical-mantra-session';
+// Direct booking for a 30-minute Human Design reading (used by the embedded chart reader CTA).
+const HD_BOOK = 'https://calendly.com/astrafox/human-design';
 
 const nav = [
   ['about.html', 'About', 'about'],
@@ -119,7 +121,7 @@ for (const f of readdirSync('src/pages')) {
   if (!m) throw new Error(`${f}: missing <!--{...}--> header`);
   const meta = JSON.parse(m[1]);
   const body = raw.slice(m[0].length)
-    .replaceAll('{{APP}}', APP).replaceAll('{{CALL}}', CALL).replaceAll('{{SOUL}}', SOUL).replaceAll('{{PLAY}}', PLAY).replaceAll('{{MANTRA}}', MANTRA);
+    .replaceAll('{{APP}}', APP).replaceAll('{{CALL}}', CALL).replaceAll('{{SOUL}}', SOUL).replaceAll('{{PLAY}}', PLAY).replaceAll('{{MANTRA}}', MANTRA).replaceAll('{{HD_BOOK}}', HD_BOOK);
   writeFileSync(`dist/${f}`, layout({ ...meta, slug: f.replace('.html', ''), body }));
 }
 

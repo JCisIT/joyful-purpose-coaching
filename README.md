@@ -24,6 +24,7 @@ Every push to `main` builds and publishes to GitHub Pages through `.github/workf
 ## What it connects to
 
 - **Booking**: Calendly pop-ups (`calendly.com/astrafox/...`).
+- **Human Design chart reader**: embedded on `human-design.html#chart-reader` (assets under `site-assets/hd/`, built from `hd-reader`). Runs 100% client-side with `astronomy-engine` (MIT) and GeoNames place lookup (CC BY 4.0); birth details never leave the visitor's browser. Verify locally with `TMPDIR=/tmp XDG_RUNTIME_DIR=/tmp node test/verify-hd-reader.mjs`.
 - **Client Login**: the Cosmic Weather app (`cosmic-weather` repo).
 - **Contact form**: saves to the `contact_messages` table in the `cosmic-weather` Supabase project. Visitors can send; only admins can read.
 - **Newsletter pop-up**: sends sign-ups to Astra's Brevo list through a Brevo subscription form. Paste the form's link into `BREVO_FORM` in `build.mjs`; until then the pop-up stays hidden. Shows once per visitor, then rests 30 days; the footer link opens it any time.

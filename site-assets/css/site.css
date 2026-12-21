@@ -289,6 +289,9 @@ footer button.nlopen:hover{color:var(--bone)}
 .special{background:linear-gradient(120deg,#3B0F33,#6E1B55 60%,#B0267A);color:#fff;border-radius:36px;margin:0 6vw;padding:80px 6vw;text-align:center}
 .special .eyebrow{color:var(--pink)}
 .special .h2 em{color:var(--pink)}
+.hd-section{scroll-margin-top:96px}
+.hd-host{max-width:780px;margin:36px auto 0;text-align:left}
+.hd-host hd-reader{--hd-bg:var(--bone);--hd-card:#fff;--hd-ink:var(--ink);--hd-line:var(--line);--hd-soft:var(--sand);--hd-accent:var(--teal);--hd-accent-ink:#fff;--hd-personality:var(--forest);--hd-design:var(--berry);--hd-defined:#E9CF94;--hd-font:Jost,sans-serif;--hd-heading-font:Fraunces,Georgia,serif}
 
 /* shop */
 .shopgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:50px}
